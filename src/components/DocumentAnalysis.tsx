@@ -4,18 +4,18 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { ChatInterface } from "@/components/ChatInterface";
 import { 
   CheckCircle, 
   AlertTriangle, 
   XCircle, 
-  MessageSquare, 
   Download, 
   Share2,
-  Users,
-  Building,
   Calendar,
   DollarSign,
-  Scale
+  Scale,
+  TrendingUp,
+  TrendingDown
 } from "lucide-react";
 
 interface RiskItem {
@@ -35,8 +35,12 @@ interface ClauseAnalysis {
   category: string;
 }
 
-export const DocumentAnalysis = () => {
-  const [selectedPersona, setSelectedPersona] = useState("general");
+interface DocumentAnalysisProps {
+  selectedPersona: string;
+  customProfession: string;
+}
+
+export const DocumentAnalysis = ({ selectedPersona, customProfession }: DocumentAnalysisProps) => {
 
   // Sample analysis data
   const riskItems: RiskItem[] = [
@@ -107,12 +111,91 @@ export const DocumentAnalysis = () => {
     }
   };
 
-  const personas = [
-    { id: 'general', label: 'General User', icon: Users },
-    { id: 'freelancer', label: 'Freelancer', icon: Users },
-    { id: 'startup', label: 'Startup', icon: Building },
-    { id: 'student', label: 'Student', icon: Users },
-  ];
+  const getPersonaLabel = () => {
+    if (selectedPersona === 'custom') return customProfession;
+    const personas = {
+      'general': 'General User',
+      'freelancer': 'Freelancer', 
+      'startup': 'Startup',
+      'student': 'Student',
+      'homeowner': 'Homeowner',
+      'healthcare': 'Healthcare Professional'
+    };
+    return personas[selectedPersona as keyof typeof personas] || 'General User';
+  };
+
+  const getPersonaSpecificAnalysis = () => {
+    const persona = selectedPersona === 'custom' ? customProfession : selectedPersona;
+    
+    switch (selectedPersona) {
+      case 'freelancer':
+        return {
+          warning: "For Freelancers: This rental agreement has clauses that could affect your business operations. Pay special attention to liability and termination clauses that might impact client work.",
+          goodPoints: [
+            "• Reasonable rent for professional workspace",
+            "• Home office usage permitted", 
+            "• Business visitor policy included",
+            "• Flexible lease terms for contractors"
+          ],
+          concerns: [
+            "• High liability for business-related damages",
+            "• Client meeting restrictions",
+            "• Short notice period affecting project planning",
+            "• Limited internet/utility guarantees"
+          ]
+        };
+      case 'startup':
+        return {
+          warning: "For Startups: Consider how lease terms affect business operations, team meetings, and potential scaling needs.",
+          goodPoints: [
+            "• Space suitable for small team operations",
+            "• Commercial activity permissions",
+            "• Parking for team members",
+            "• Reasonable security deposit structure"
+          ],
+          concerns: [
+            "• Restrictions on team size and visitors",
+            "• Liability exposure for business operations", 
+            "• Limited flexibility for business growth",
+            "• Noise restrictions affecting collaboration"
+          ]
+        };
+      case 'student':
+        return {
+          warning: "For Students: This agreement has financial obligations that could impact your studies and living arrangements.",
+          goodPoints: [
+            "• Student-friendly deposit structure",
+            "• Study-appropriate quiet hours",
+            "• Proximity to educational institutions",
+            "• Reasonable utility sharing"
+          ],
+          concerns: [
+            "• High penalties for early termination",
+            "• Limited guest/roommate policies",
+            "• Strict payment deadlines",
+            "• Academic break period restrictions"
+          ]
+        };
+      default:
+        return {
+          warning: `For ${persona}s: This rental agreement has some important considerations for your specific situation.`,
+          goodPoints: [
+            "• Reasonable rent for the area",
+            "• Standard security deposit",
+            "• Pet-friendly policy",
+            "• Parking space included"
+          ],
+          concerns: [
+            "• High liability for damages",
+            "• Short termination notice",
+            "• Automatic rent increase clause",
+            "• Limited guest policy"
+          ]
+        };
+    }
+  };
+
+  const analysis = getPersonaSpecificAnalysis();
 
   return (
     <section className="py-20">
@@ -164,25 +247,6 @@ export const DocumentAnalysis = () => {
             </div>
           </Card>
 
-          {/* Persona Selector */}
-          <Card className="p-6 mb-8">
-            <h3 className="font-semibold text-lg mb-4 text-foreground">
-              Choose Your Perspective
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {personas.map((persona) => (
-                <Button
-                  key={persona.id}
-                  variant={selectedPersona === persona.id ? "default" : "outline"}
-                  className="h-auto p-4 flex flex-col gap-2"
-                  onClick={() => setSelectedPersona(persona.id)}
-                >
-                  <persona.icon className="h-5 w-5" />
-                  <span className="text-sm">{persona.label}</span>
-                </Button>
-              ))}
-            </div>
-          </Card>
 
           <Tabs defaultValue="summary" className="space-y-6">
             <TabsList className="grid w-full grid-cols-4">
@@ -195,17 +259,15 @@ export const DocumentAnalysis = () => {
             <TabsContent value="summary" className="space-y-6">
               <Card className="p-6">
                 <h3 className="font-semibold text-lg mb-4 text-foreground">
-                  Quick Summary for {personas.find(p => p.id === selectedPersona)?.label}
+                  Quick Summary for {getPersonaLabel()}
                 </h3>
                 
-                {selectedPersona === 'freelancer' && (
-                  <Alert className="mb-4">
-                    <AlertTriangle className="h-4 w-4" />
-                    <AlertDescription>
-                      <strong>For Freelancers:</strong> This rental agreement has some clauses that could affect your business operations. Pay special attention to the liability and termination clauses.
-                    </AlertDescription>
-                  </Alert>
-                )}
+                <Alert className="mb-4">
+                  <AlertTriangle className="h-4 w-4" />
+                  <AlertDescription>
+                    <strong>{analysis.warning}</strong>
+                  </AlertDescription>
+                </Alert>
 
                 <div className="prose prose-sm max-w-none text-foreground">
                   <p className="text-muted-foreground mb-4">
@@ -229,10 +291,9 @@ export const DocumentAnalysis = () => {
                     Good for You
                   </h4>
                   <ul className="space-y-2 text-sm text-muted-foreground">
-                    <li>• Reasonable rent for the area</li>
-                    <li>• Standard security deposit</li>
-                    <li>• Pet-friendly policy</li>
-                    <li>• Parking space included</li>
+                    {analysis.goodPoints.map((point, index) => (
+                      <li key={index}>{point}</li>
+                    ))}
                   </ul>
                 </Card>
 
@@ -242,10 +303,9 @@ export const DocumentAnalysis = () => {
                     Be Careful About
                   </h4>
                   <ul className="space-y-2 text-sm text-muted-foreground">
-                    <li>• High liability for damages</li>
-                    <li>• Short termination notice</li>
-                    <li>• Automatic rent increase clause</li>
-                    <li>• Limited guest policy</li>
+                    {analysis.concerns.map((concern, index) => (
+                      <li key={index}>{concern}</li>
+                    ))}
                   </ul>
                 </Card>
               </div>
@@ -305,34 +365,10 @@ export const DocumentAnalysis = () => {
             </TabsContent>
 
             <TabsContent value="chat" className="space-y-4">
-              <Card className="p-6">
-                <div className="flex items-center gap-2 mb-4">
-                  <MessageSquare className="h-5 w-5 text-primary" />
-                  <h3 className="font-semibold text-lg text-foreground">
-                    Ask Questions About Your Document
-                  </h3>
-                </div>
-                
-                <div className="space-y-4 min-h-[300px] bg-muted/20 rounded-lg p-4">
-                  <div className="text-center text-muted-foreground">
-                    Chat interface will be implemented here.
-                    Users can ask questions like:
-                    <br />
-                    "What happens if I terminate early?"
-                    <br />
-                    "Can I sublease this property?"
-                  </div>
-                </div>
-                
-                <div className="flex gap-2 mt-4">
-                  <input 
-                    type="text" 
-                    placeholder="Ask a question about your document..."
-                    className="flex-1 px-3 py-2 border border-border rounded-md bg-background text-foreground"
-                  />
-                  <Button>Send</Button>
-                </div>
-              </Card>
+              <ChatInterface 
+                selectedPersona={selectedPersona}
+                customProfession={customProfession}
+              />
             </TabsContent>
           </Tabs>
 
