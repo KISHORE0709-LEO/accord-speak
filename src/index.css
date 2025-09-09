@@ -6,60 +6,60 @@
 
 @layer base {
   :root {
-    /* Core Brand Colors - Supreme Court Majesty */
-    --background: 45 20% 96%;
-    --foreground: 210 25% 12%;
+    /* Core Brand Colors - Modern Legal Sophistication */
+    --background: 220 15% 97%;
+    --foreground: 215 30% 20%;
 
     /* Card & Surface Colors */
-    --card: 45 15% 98%;
-    --card-foreground: 210 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 30% 20%;
 
-    --popover: 45 15% 98%;
-    --popover-foreground: 210 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 30% 20%;
 
-    /* Primary - Judicial Burgundy */
-    --primary: 0 45% 25%;
-    --primary-foreground: 45 20% 96%;
-    --primary-light: 0 40% 35%;
-    --primary-glow: 0 50% 40%;
+    /* Primary - Sophisticated Slate Blue */
+    --primary: 225 60% 45%;
+    --primary-foreground: 0 0% 98%;
+    --primary-light: 225 50% 60%;
+    --primary-glow: 225 60% 65%;
 
-    /* Secondary - Court Gold */
-    --secondary: 45 85% 45%;
-    --secondary-foreground: 210 25% 12%;
-    --secondary-light: 45 80% 55%;
+    /* Secondary - Professional Teal */
+    --secondary: 185 70% 40%;
+    --secondary-foreground: 0 0% 98%;
+    --secondary-light: 185 60% 55%;
 
-    /* Accent - Authority Navy */
-    --accent: 210 60% 20%;
-    --accent-foreground: 45 20% 96%;
+    /* Accent - Warm Cream Gold */
+    --accent: 40 80% 65%;
+    --accent-foreground: 215 30% 20%;
 
     /* Muted Colors */
-    --muted: 45 10% 92%;
-    --muted-foreground: 45 8% 45%;
+    --muted: 220 10% 94%;
+    --muted-foreground: 220 10% 50%;
 
-    /* Status Colors - Judicial Authority */
-    --success: 120 50% 35%;
-    --success-foreground: 45 20% 96%;
-    --warning: 45 85% 50%;
-    --warning-foreground: 210 25% 12%;
-    --destructive: 0 65% 45%;
-    --destructive-foreground: 45 20% 96%;
+    /* Status Colors - Clear and Balanced */
+    --success: 155 70% 40%;
+    --success-foreground: 0 0% 98%;
+    --warning: 40 85% 60%;
+    --warning-foreground: 215 30% 20%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 98%;
 
     /* UI Elements */
-    --border: 45 8% 85%;
-    --input: 45 10% 90%;
-    --ring: 0 45% 35%;
+    --border: 220 10% 88%;
+    --input: 220 10% 92%;
+    --ring: 225 60% 55%;
 
-    /* Gradients - Courtroom Grandeur */
+    /* Gradients - Modern and Sophisticated */
     --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
     --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-light)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 40%, hsl(var(--secondary)) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 45%, hsl(var(--accent)) 100%);
     --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
-    --gradient-judicial: linear-gradient(120deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--accent)));
+    --gradient-modern: linear-gradient(120deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--accent)));
 
-    /* Shadows - Regal Authority */
-    --shadow-elegant: 0 15px 40px -10px hsl(var(--primary) / 0.3);
-    --shadow-glow: 0 0 50px hsl(var(--secondary) / 0.4);
-    --shadow-card: 0 8px 30px -5px hsl(var(--primary) / 0.15);
+    /* Shadows - Elegant and Modern */
+    --shadow-elegant: 0 12px 35px -8px hsl(var(--primary) / 0.25);
+    --shadow-glow: 0 0 45px hsl(var(--primary-glow) / 0.35);
+    --shadow-card: 0 6px 25px -3px hsl(var(--primary) / 0.12);
 
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
