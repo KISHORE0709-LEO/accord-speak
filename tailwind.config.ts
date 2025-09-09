@@ -84,7 +84,7 @@ export default {
 				'gradient-secondary': 'var(--gradient-secondary)',
 				'gradient-hero': 'var(--gradient-hero)',
 				'gradient-subtle': 'var(--gradient-subtle)',
-				'gradient-rainbow': 'var(--gradient-rainbow)'
+				'gradient-professional': 'var(--gradient-professional)'
 			},
 			boxShadow: {
 				'elegant': 'var(--shadow-elegant)',
